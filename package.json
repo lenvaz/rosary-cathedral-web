@@ -1,0 +1,44 @@
+{
+  "name": "rosary-cathedral-web",
+  "private": true,
+  "author": "lenvaz <lenvaz9999@gmail.com>",
+  "scripts": {
+    "build": "max build",
+    "deploy": "max build && firebase deploy",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:indexes": "firebase deploy --only firestore:indexes",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "dev": "max dev",
+    "format": "prettier --cache --write .",
+    "postinstall": "max setup",
+    "lint:functions": "cd functions && npm run lint",
+    "lint:functions:fix": "cd functions && npm run lint:fix",
+    "prepare": "husky",
+    "setup": "max setup",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.0.1",
+    "@ant-design/pro-components": "^2.4.4",
+    "@react-pdf/renderer": "^4.3.0",
+    "@umijs/max": "^4.6.22",
+    "antd": "^5.4.0",
+    "dayjs": "^1.11.18",
+    "firebase": "^12.7.0",
+    "jszip": "^3.10.1",
+    "lodash": "^4.17.21",
+    "pdfjs-dist": "^5.4.149"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.23",
+    "@types/react": "^18.0.33",
+    "@types/react-dom": "^18.0.11",
+    "husky": "^9",
+    "lint-staged": "^13.2.0",
+    "prettier": "^2.8.7",
+    "prettier-plugin-organize-imports": "^3.2.2",
+    "prettier-plugin-packagejson": "^2.4.3",
+    "typescript": "^5.0.3"
+  }
+}
