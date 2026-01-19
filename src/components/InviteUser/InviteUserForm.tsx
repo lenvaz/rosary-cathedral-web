@@ -1,4 +1,5 @@
 import { UserRole } from '@/types/enums';
+import { useIntl } from '@umijs/max';
 import { Button, Form, Input, message, Select, Space } from 'antd';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 import React, { useState } from 'react';
@@ -21,6 +22,7 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
 }) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
+  const intl = useIntl();
 
   const handleInviteUser = async (values: InviteUserData) => {
     setLoading(true);
@@ -39,13 +41,15 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
       const response = result.data as any;
 
       if (response.success) {
-        message.success('User invited successfully!');
+        message.success(
+          intl.formatMessage({ id: 'pages.invite.inviteSuccess' }),
+        );
 
         // Copy invitation link to clipboard if available
         if (response.data.invitationLink && navigator.clipboard) {
           try {
             await navigator.clipboard.writeText(response.data.invitationLink);
-            message.info('Invitation link copied to clipboard');
+            message.info(intl.formatMessage({ id: 'pages.invite.linkCopied' }));
           } catch (error) {
             console.warn('Failed to copy to clipboard:', error);
           }
@@ -59,12 +63,16 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
           await onSubmit(response.data);
         }
       } else {
-        message.error(response.error || 'Failed to invite user');
+        message.error(
+          response.error ||
+            intl.formatMessage({ id: 'pages.invite.inviteFailed' }),
+        );
       }
     } catch (error: any) {
       console.error('Error inviting user:', error);
       message.error(
-        error.message || 'Failed to invite user. Please try again.',
+        error.message ||
+          intl.formatMessage({ id: 'pages.invite.inviteFailed' }),
       );
     } finally {
       setLoading(false);
@@ -80,34 +88,46 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
       style={{ maxWidth: 500 }}
     >
       <Form.Item
-        label="Full Name"
+        label={intl.formatMessage({ id: 'pages.invite.name' })}
         name="name"
         rules={[
-          { required: true, message: "Please input the user's name!" },
-          { min: 2, message: 'Name must be at least 2 characters!' },
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.nameRequired' }),
+          },
+          {
+            min: 2,
+            message: intl.formatMessage({ id: 'pages.invite.nameMinLength' }),
+          },
         ]}
       >
         <Input placeholder="Enter full name" />
       </Form.Item>
 
       <Form.Item
-        label="Email"
+        label={intl.formatMessage({ id: 'pages.invite.email' })}
         name="email"
         rules={[
-          { required: true, message: "Please input the user's email!" },
-          { type: 'email', message: 'Please enter a valid email!' },
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.emailRequired' }),
+          },
+          {
+            type: 'email',
+            message: intl.formatMessage({ id: 'pages.invite.emailInvalid' }),
+          },
         ]}
       >
         <Input placeholder="Enter email address" />
       </Form.Item>
 
       <Form.Item
-        label="Phone Number (Optional)"
+        label={intl.formatMessage({ id: 'pages.invite.phone' })}
         name="phoneNumber"
         rules={[
           {
             pattern: /^\+?[1-9]\d{1,14}$/,
-            message: 'Please enter a valid phone number',
+            message: intl.formatMessage({ id: 'pages.invite.phoneInvalid' }),
           },
         ]}
       >
@@ -115,17 +135,32 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
       </Form.Item>
 
       <Form.Item
-        label="Role"
+        label={intl.formatMessage({ id: 'pages.invite.role' })}
         name="role"
         initialValue={UserRole.User}
-        rules={[{ required: true, message: 'Please select a role!' }]}
+        rules={[
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.roleRequired' }),
+          },
+        ]}
       >
         <Select placeholder="Select user role">
-          <Select.Option value={UserRole.Viewer}>Viewer</Select.Option>
-          <Select.Option value={UserRole.User}>User</Select.Option>
-          <Select.Option value={UserRole.Employee}>Employee</Select.Option>
-          <Select.Option value={UserRole.Manager}>Manager</Select.Option>
-          <Select.Option value={UserRole.Admin}>Admin</Select.Option>
+          <Select.Option value={UserRole.Viewer}>
+            {intl.formatMessage({ id: 'roles.viewer' })}
+          </Select.Option>
+          <Select.Option value={UserRole.User}>
+            {intl.formatMessage({ id: 'roles.user' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Employee}>
+            {intl.formatMessage({ id: 'roles.employee' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Manager}>
+            {intl.formatMessage({ id: 'roles.manager' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Admin}>
+            {intl.formatMessage({ id: 'roles.admin' })}
+          </Select.Option>
         </Select>
       </Form.Item>
 
@@ -140,9 +175,13 @@ const InviteUserForm: React.FC<InviteUserFormProps> = ({
               borderColor: '#3fc68a',
             }}
           >
-            Send Invitation
+            {intl.formatMessage({ id: 'pages.invite.sendInvitation' })}
           </Button>
-          {onCancel && <Button onClick={onCancel}>Cancel</Button>}
+          {onCancel && (
+            <Button onClick={onCancel}>
+              {intl.formatMessage({ id: 'pages.invite.cancel' })}
+            </Button>
+          )}
         </Space>
       </Form.Item>
     </Form>

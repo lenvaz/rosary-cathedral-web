@@ -6,6 +6,7 @@ import {
   ProFormTextArea,
   StepsForm,
 } from '@ant-design/pro-components';
+import { useIntl } from '@umijs/max';
 import { Modal } from 'antd';
 import React from 'react';
 
@@ -24,120 +25,159 @@ export interface UpdateFormProps {
   values: Partial<API.UserInfo>;
 }
 
-const UpdateForm: React.FC<UpdateFormProps> = (props) => (
-  <StepsForm
-    stepsProps={{
-      size: 'small',
-    }}
-    stepsFormRender={(dom, submitter) => {
-      return (
-        <Modal
-          width={640}
-          styles={{ body: { padding: '32px 40px 48px' } }}
-          destroyOnHidden
-          title="Rule Configuration"
-          open={props.updateModalVisible}
-          footer={submitter}
-          onCancel={() => props.onCancel()}
-        >
-          {dom}
-        </Modal>
-      );
-    }}
-    onFinish={props.onSubmit}
-  >
-    <StepsForm.StepForm
-      initialValues={{
-        name: props.values.name,
-        nickName: props.values.nickName,
+const UpdateForm: React.FC<UpdateFormProps> = (props) => {
+  const intl = useIntl();
+
+  return (
+    <StepsForm
+      stepsProps={{
+        size: 'small',
       }}
-      title="Basic Information"
-    >
-      <ProFormText
-        width="md"
-        name="name"
-        label="Rule Name"
-        rules={[{ required: true, message: 'Please enter rule name!' }]}
-      />
-      <ProFormTextArea
-        name="desc"
-        width="md"
-        label="Rule Description"
-        placeholder="Please enter at least five characters"
-        rules={[
-          {
-            required: true,
-            message:
-              'Please enter at least five characters for rule description!',
-            min: 5,
-          },
-        ]}
-      />
-    </StepsForm.StepForm>
-    <StepsForm.StepForm
-      initialValues={{
-        target: '0',
-        template: '0',
+      stepsFormRender={(dom, submitter) => {
+        return (
+          <Modal
+            width={640}
+            styles={{ body: { padding: '32px 40px 48px' } }}
+            destroyOnHidden
+            title={intl.formatMessage({ id: 'pages.table.updateForm.title' })}
+            open={props.updateModalVisible}
+            footer={submitter}
+            onCancel={() => props.onCancel()}
+          >
+            {dom}
+          </Modal>
+        );
       }}
-      title="Configure Rule Properties"
+      onFinish={props.onSubmit}
     >
-      <ProFormSelect
-        width="md"
-        name="target"
-        label="Monitor Object"
-        valueEnum={{
-          0: 'Table One',
-          1: 'Table Two',
+      <StepsForm.StepForm
+        initialValues={{
+          name: props.values.name,
+          nickName: props.values.nickName,
         }}
-      />
-      <ProFormSelect
-        width="md"
-        name="template"
-        label="Rule Template"
-        valueEnum={{
-          0: 'Rule Template One',
-          1: 'Rule Template Two',
+        title={intl.formatMessage({
+          id: 'pages.table.updateForm.basicInformation',
+        })}
+      >
+        <ProFormText
+          width="md"
+          name="name"
+          label={intl.formatMessage({ id: 'pages.table.updateForm.ruleName' })}
+          rules={[
+            {
+              required: true,
+              message: intl.formatMessage({
+                id: 'pages.table.updateForm.ruleNameRequired',
+              }),
+            },
+          ]}
+        />
+        <ProFormTextArea
+          name="desc"
+          width="md"
+          label={intl.formatMessage({
+            id: 'pages.table.updateForm.ruleDescription',
+          })}
+          placeholder={intl.formatMessage({
+            id: 'pages.table.updateForm.ruleDescriptionPlaceholder',
+          })}
+          rules={[
+            {
+              required: true,
+              message: intl.formatMessage({
+                id: 'pages.table.updateForm.ruleDescriptionRequired',
+              }),
+              min: 5,
+            },
+          ]}
+        />
+      </StepsForm.StepForm>
+      <StepsForm.StepForm
+        initialValues={{
+          target: '0',
+          template: '0',
         }}
-      />
-      <ProFormRadio.Group
-        name="type"
-        width="md"
-        label="Rule Type"
-        options={[
-          {
-            value: '0',
-            label: 'Strong',
-          },
-          {
-            value: '1',
-            label: 'Weak',
-          },
-        ]}
-      />
-    </StepsForm.StepForm>
-    <StepsForm.StepForm
-      initialValues={{
-        type: '1',
-        frequency: 'month',
-      }}
-      title="Set Schedule Cycle"
-    >
-      <ProFormDateTimePicker
-        name="time"
-        label="Start Time"
-        rules={[{ required: true, message: 'Please select start time!' }]}
-      />
-      <ProFormSelect
-        name="frequency"
-        label="Monitor Object"
-        width="xs"
-        valueEnum={{
-          month: 'Month',
-          week: 'Week',
+        title={intl.formatMessage({
+          id: 'pages.table.updateForm.configureRuleProperties',
+        })}
+      >
+        <ProFormSelect
+          width="md"
+          name="target"
+          label={intl.formatMessage({
+            id: 'pages.table.updateForm.monitorObject',
+          })}
+          valueEnum={{
+            0: intl.formatMessage({ id: 'pages.table.updateForm.tableOne' }),
+            1: intl.formatMessage({ id: 'pages.table.updateForm.tableTwo' }),
+          }}
+        />
+        <ProFormSelect
+          width="md"
+          name="template"
+          label={intl.formatMessage({
+            id: 'pages.table.updateForm.ruleTemplate',
+          })}
+          valueEnum={{
+            0: intl.formatMessage({
+              id: 'pages.table.updateForm.ruleTemplateOne',
+            }),
+            1: intl.formatMessage({
+              id: 'pages.table.updateForm.ruleTemplateTwo',
+            }),
+          }}
+        />
+        <ProFormRadio.Group
+          name="type"
+          width="md"
+          label={intl.formatMessage({ id: 'pages.table.updateForm.ruleType' })}
+          options={[
+            {
+              value: '0',
+              label: intl.formatMessage({
+                id: 'pages.table.updateForm.strong',
+              }),
+            },
+            {
+              value: '1',
+              label: intl.formatMessage({ id: 'pages.table.updateForm.weak' }),
+            },
+          ]}
+        />
+      </StepsForm.StepForm>
+      <StepsForm.StepForm
+        initialValues={{
+          type: '1',
+          frequency: 'month',
         }}
-      />
-    </StepsForm.StepForm>
-  </StepsForm>
-);
+        title={intl.formatMessage({
+          id: 'pages.table.updateForm.setScheduleCycle',
+        })}
+      >
+        <ProFormDateTimePicker
+          name="time"
+          label={intl.formatMessage({ id: 'pages.table.updateForm.startTime' })}
+          rules={[
+            {
+              required: true,
+              message: intl.formatMessage({
+                id: 'pages.table.updateForm.startTimeRequired',
+              }),
+            },
+          ]}
+        />
+        <ProFormSelect
+          name="frequency"
+          label={intl.formatMessage({ id: 'pages.table.updateForm.frequency' })}
+          width="xs"
+          valueEnum={{
+            month: intl.formatMessage({ id: 'pages.table.updateForm.month' }),
+            week: intl.formatMessage({ id: 'pages.table.updateForm.week' }),
+          }}
+        />
+      </StepsForm.StepForm>
+    </StepsForm>
+  );
+};
 
 export default UpdateForm;

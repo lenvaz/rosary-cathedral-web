@@ -12,7 +12,9 @@ const UserAvatarDropdown = () => {
     try {
       setSpinning(true);
       await logout();
-      navigate('/access/login');
+      setTimeout(() => {
+        navigate('/access/login');
+      }, 300);
     } catch (error) {
       console.log('Error:logout', error);
     } finally {

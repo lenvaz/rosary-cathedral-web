@@ -1,1 +1,1 @@
-export const DEFAULT_NAME = 'UmiJS Firebase Scaffold';
+export const DEFAULT_NAME = 'Rosary Cathedral';

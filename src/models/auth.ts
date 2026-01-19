@@ -58,11 +58,8 @@ const useAuth = () => {
   };
 
   useEffect(() => {
-    setLoading(true);
-    setInitialState((s) => ({ ...s, authLoading: true }));
     if (!auth) {
       setLoading(false);
-      setInitialState((s) => ({ ...s, authLoading: false }));
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, async (user) => {

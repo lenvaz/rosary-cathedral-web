@@ -73,6 +73,82 @@ service cloud.firestore {
       // - Only admins can delete users
       allow delete: if isAdmin();
     }
+
+    // Parish Registrations collection
+    match /parish-registrations/{certificateId} {
+      // Read access: Managers and admins can read all parish registrations
+      allow read: if isManagerOrAbove();
+
+      // Create access: Managers and admins can create parish registrations
+      allow create: if isManagerOrAbove() &&
+                    request.resource.data.createdAt is timestamp &&
+                    request.resource.data.createdBy == request.auth.uid;
+
+      // Update access: Managers and admins can update parish registrations
+      allow update: if isManagerOrAbove() &&
+                    request.resource.data.updatedAt is timestamp &&
+                    request.resource.data.updatedBy == request.auth.uid;
+
+      // Delete access: Only admins can delete parish registrations
+      allow delete: if isAdmin();
+    }
+
+    // Baptism Certificates collection
+    match /baptism-certificates/{certificateId} {
+      // Read access: Managers and admins can read all baptism certificates
+      allow read: if isManagerOrAbove();
+
+      // Create access: Managers and admins can create baptism certificates
+      allow create: if isManagerOrAbove() &&
+                    request.resource.data.createdAt is timestamp &&
+                    request.resource.data.createdBy == request.auth.uid;
+
+      // Update access: Managers and admins can update baptism certificates
+      allow update: if isManagerOrAbove() &&
+                    request.resource.data.updatedAt is timestamp &&
+                    request.resource.data.updatedBy == request.auth.uid;
+
+      // Delete access: Only admins can delete baptism certificates
+      allow delete: if isAdmin();
+    }
+
+    // Marriage Certificates collection
+    match /marriage-certificates/{certificateId} {
+      // Read access: Managers and admins can read all marriage certificates
+      allow read: if isManagerOrAbove();
+
+      // Create access: Managers and admins can create marriage certificates
+      allow create: if isManagerOrAbove() &&
+                    request.resource.data.createdAt is timestamp &&
+                    request.resource.data.createdBy == request.auth.uid;
+
+      // Update access: Managers and admins can update marriage certificates
+      allow update: if isManagerOrAbove() &&
+                    request.resource.data.updatedAt is timestamp &&
+                    request.resource.data.updatedBy == request.auth.uid;
+
+      // Delete access: Only admins can delete marriage certificates
+      allow delete: if isAdmin();
+    }
+
+    // Burial Certificates collection
+    match /burial-certificates/{certificateId} {
+      // Read access: Managers and admins can read all burial certificates
+      allow read: if isManagerOrAbove();
+
+      // Create access: Managers and admins can create burial certificates
+      allow create: if isManagerOrAbove() &&
+                    request.resource.data.createdAt is timestamp &&
+                    request.resource.data.createdBy == request.auth.uid;
+
+      // Update access: Managers and admins can update burial certificates
+      allow update: if isManagerOrAbove() &&
+                    request.resource.data.updatedAt is timestamp &&
+                    request.resource.data.updatedBy == request.auth.uid;
+
+      // Delete access: Only admins can delete burial certificates
+      allow delete: if isAdmin();
+    }
     
     // Deny access to any other collections/documents by default
     match /{document=**} {

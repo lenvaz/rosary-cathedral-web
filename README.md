@@ -193,6 +193,46 @@ pnpm deploy:indexes
 
 ## Development Tips
 
+### Converting SVG to React Components
+
+This project uses `@svgr/cli` to convert SVG files into React components. This is useful for icons and logos that need to be used as React components.
+
+#### Basic Usage
+
+```bash
+# Convert a single SVG file to a React component
+npx svgr src/assets/logo.svg --out-dir src/components/icons --typescript
+
+# Convert all SVG files in a directory
+npx svgr src/assets/icons --out-dir src/components/icons --typescript
+
+# Convert with custom template (inline, no separate file)
+npx svgr src/assets/logo.svg --typescript
+```
+
+#### Common Options
+
+```bash
+# Generate TypeScript components
+npx svgr input.svg --typescript
+
+# Output to specific directory
+npx svgr input.svg --out-dir src/components/icons
+
+# Replace colors with currentColor (useful for theming)
+npx svgr input.svg --replace-attr-values "#000=currentColor"
+
+# Add custom dimensions
+npx svgr input.svg --svg-props "width=24,height=24"
+
+# Generate index file for multiple icons
+npx svgr src/assets/icons --out-dir src/components/icons --index-template
+```
+
+#### For react-pdf Usage
+
+When using SVGs with `@react-pdf/renderer`, you need to convert the SVG to use react-pdf's SVG primitives (`Svg`, `Path`, `G`, etc.). The standard SVGR output uses DOM elements which don't work with react-pdf. See `src/components/PDF/CertificatePDF/LogoSvg.tsx` for an example of a manually converted SVG for PDF rendering.
+
 ### Adding New Roles
 
 1. Update `UserRole` enum in `src/types/enums.ts`

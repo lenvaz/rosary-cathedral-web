@@ -1,4 +1,4 @@
-import logo from '@/assets/logo.svg';
+import logoImage from '@/assets/logo.png';
 import { useNavigate } from '@umijs/max';
 import { Button, Flex, Image, Typography } from 'antd';
 import React from 'react';
@@ -12,7 +12,7 @@ const AccountNotActive: React.FC = () => {
     <div style={{ margin: 'auto', padding: '2rem', textAlign: 'center' }}>
       <Flex justify="center">
         <Image
-          src={logo}
+          src={logoImage}
           alt="logo"
           style={{ width: 150, margin: 'auto', display: 'block' }}
           preview={false}

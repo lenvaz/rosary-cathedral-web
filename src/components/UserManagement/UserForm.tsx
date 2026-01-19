@@ -1,4 +1,5 @@
 import { UserRole } from '@/types/enums';
+import { useIntl } from '@umijs/max';
 import { Form, Input, Select } from 'antd';
 import React, { useEffect } from 'react';
 
@@ -17,6 +18,7 @@ const UserForm: React.FC<UserFormProps> = ({
 }) => {
   const [form] = Form.useForm();
   const isViewMode = mode === 'view';
+  const intl = useIntl();
 
   useEffect(() => {
     if (initialValues) {
@@ -46,22 +48,34 @@ const UserForm: React.FC<UserFormProps> = ({
       size="large"
     >
       <Form.Item
-        label="Full Name"
+        label={intl.formatMessage({ id: 'pages.users.name' })}
         name="name"
         rules={[
-          { required: true, message: "Please input the user's name!" },
-          { min: 2, message: 'Name must be at least 2 characters!' },
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.nameRequired' }),
+          },
+          {
+            min: 2,
+            message: intl.formatMessage({ id: 'pages.invite.nameMinLength' }),
+          },
         ]}
       >
         <Input placeholder="Enter full name" disabled={isViewMode} />
       </Form.Item>
 
       <Form.Item
-        label="Email"
+        label={intl.formatMessage({ id: 'pages.users.email' })}
         name="email"
         rules={[
-          { required: true, message: "Please input the user's email!" },
-          { type: 'email', message: 'Please enter a valid email!' },
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.emailRequired' }),
+          },
+          {
+            type: 'email',
+            message: intl.formatMessage({ id: 'pages.invite.emailInvalid' }),
+          },
         ]}
       >
         <Input
@@ -71,12 +85,12 @@ const UserForm: React.FC<UserFormProps> = ({
       </Form.Item>
 
       <Form.Item
-        label="Phone Number"
+        label={intl.formatMessage({ id: 'pages.users.phone' })}
         name="phoneNumber"
         rules={[
           {
             pattern: /^\+?[1-9]\d{1,14}$/,
-            message: 'Please enter a valid phone number',
+            message: intl.formatMessage({ id: 'pages.invite.phoneInvalid' }),
           },
         ]}
       >
@@ -87,29 +101,54 @@ const UserForm: React.FC<UserFormProps> = ({
       </Form.Item>
 
       <Form.Item
-        label="Role"
+        label={intl.formatMessage({ id: 'pages.users.role' })}
         name="role"
-        rules={[{ required: true, message: 'Please select a role!' }]}
+        rules={[
+          {
+            required: true,
+            message: intl.formatMessage({ id: 'pages.invite.roleRequired' }),
+          },
+        ]}
       >
         <Select placeholder="Select user role" disabled={isViewMode}>
-          <Select.Option value={UserRole.Viewer}>Viewer</Select.Option>
-          <Select.Option value={UserRole.User}>User</Select.Option>
-          <Select.Option value={UserRole.Employee}>Employee</Select.Option>
-          <Select.Option value={UserRole.Manager}>Manager</Select.Option>
-          <Select.Option value={UserRole.Admin}>Admin</Select.Option>
+          <Select.Option value={UserRole.Viewer}>
+            {intl.formatMessage({ id: 'roles.viewer' })}
+          </Select.Option>
+          <Select.Option value={UserRole.User}>
+            {intl.formatMessage({ id: 'roles.user' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Employee}>
+            {intl.formatMessage({ id: 'roles.employee' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Manager}>
+            {intl.formatMessage({ id: 'roles.manager' })}
+          </Select.Option>
+          <Select.Option value={UserRole.Admin}>
+            {intl.formatMessage({ id: 'roles.admin' })}
+          </Select.Option>
         </Select>
       </Form.Item>
 
       {isViewMode && (
         <>
-          <Form.Item label="Status" name="status">
+          <Form.Item
+            label={intl.formatMessage({ id: 'pages.users.status' })}
+            name="status"
+          >
             <Input
-              value={initialValues?.status ? 'Active' : 'Inactive'}
+              value={
+                initialValues?.status
+                  ? intl.formatMessage({ id: 'pages.users.active' })
+                  : intl.formatMessage({ id: 'pages.users.inactive' })
+              }
               disabled
             />
           </Form.Item>
 
-          <Form.Item label="Created At" name="createdAt">
+          <Form.Item
+            label={intl.formatMessage({ id: 'common.createdAt' })}
+            name="createdAt"
+          >
             <Input
               value={
                 initialValues?.createdAt?.toDate?.()
@@ -123,7 +162,10 @@ const UserForm: React.FC<UserFormProps> = ({
           </Form.Item>
 
           {initialValues?.invitedBy && (
-            <Form.Item label="Invited By" name="invitedBy">
+            <Form.Item
+              label={intl.formatMessage({ id: 'pages.users.invitedBy' })}
+              name="invitedBy"
+            >
               <Input value={initialValues.invitedBy} disabled />
             </Form.Item>
           )}

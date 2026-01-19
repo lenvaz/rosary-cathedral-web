@@ -8,8 +8,9 @@ import {
   ProDescriptions,
   ProDescriptionsItemProps,
 } from '@ant-design/pro-components';
+import { useIntl } from '@umijs/max';
 import { Button, Divider, Drawer, message } from 'antd';
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import CreateForm from './components/CreateForm';
 import UpdateForm, { FormValueType } from './components/UpdateForm';
 
@@ -84,6 +85,7 @@ const handleRemove = async (selectedRows: API.UserInfo[]) => {
 };
 
 const TableList: React.FC<unknown> = () => {
+  const intl = useIntl();
   const [createModalVisible, handleModalVisible] = useState<boolean>(false);
   const [updateModalVisible, handleUpdateModalVisible] =
     useState<boolean>(false);
@@ -91,79 +93,106 @@ const TableList: React.FC<unknown> = () => {
   const actionRef = useRef<ActionType>();
   const [row, setRow] = useState<API.UserInfo>();
   const [selectedRowsState, setSelectedRows] = useState<API.UserInfo[]>([]);
-  const columns: ProColumns<API.UserInfo>[] = [
-    {
-      title: 'Name',
-      dataIndex: 'name',
-      tip: 'Name is a unique key',
-      formItemProps: {
-        rules: [
-          {
-            required: true,
-            message: 'Name is required',
+  const columns = useMemo<ProColumns<API.UserInfo>[]>(() => {
+    return [
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.name' }),
+        dataIndex: 'name',
+        tip: intl.formatMessage({ id: 'pages.table.list.columns.nameTip' }),
+        formItemProps: {
+          rules: [
+            {
+              required: true,
+              message: intl.formatMessage({
+                id: 'pages.table.list.columns.nameRequired',
+              }),
+            },
+          ],
+        },
+      },
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.nickname' }),
+        dataIndex: 'nickName',
+        valueType: 'text',
+      },
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.gender' }),
+        dataIndex: 'gender',
+        hideInForm: true,
+        valueEnum: {
+          0: {
+            text: intl.formatMessage({ id: 'common.male' }),
+            status: 'MALE',
           },
-        ],
+          1: {
+            text: intl.formatMessage({ id: 'common.female' }),
+            status: 'FEMALE',
+          },
+        },
       },
-    },
-    {
-      title: 'Nickname',
-      dataIndex: 'nickName',
-      valueType: 'text',
-    },
-    {
-      title: 'Gender',
-      dataIndex: 'gender',
-      hideInForm: true,
-      valueEnum: {
-        0: { text: 'Male', status: 'MALE' },
-        1: { text: 'Female', status: 'FEMALE' },
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.actions' }),
+        dataIndex: 'option',
+        valueType: 'option',
+        render: (_, record) => (
+          <>
+            <a
+              onClick={() => {
+                handleUpdateModalVisible(true);
+                setStepFormValues(record);
+              }}
+            >
+              {intl.formatMessage({ id: 'pages.table.list.actions.configure' })}
+            </a>
+            <Divider type="vertical" />
+            <a href="">
+              {intl.formatMessage({
+                id: 'pages.table.list.actions.subscribeAlerts',
+              })}
+            </a>
+          </>
+        ),
       },
-    },
-    {
-      title: 'Actions',
-      dataIndex: 'option',
-      valueType: 'option',
-      render: (_, record) => (
-        <>
-          <a
-            onClick={() => {
-              handleUpdateModalVisible(true);
-              setStepFormValues(record);
-            }}
-          >
-            Configure
-          </a>
-          <Divider type="vertical" />
-          <a href="">Subscribe Alerts</a>
-        </>
-      ),
-    },
-  ];
-  const descriptionColumns: ProDescriptionsItemProps<API.UserInfo>[] = [
-    {
-      title: 'Name',
-      dataIndex: 'name',
-      tip: 'Name is a unique key',
-    },
-    {
-      title: 'Nickname',
-      dataIndex: 'nickName',
-      valueType: 'text',
-    },
-    {
-      title: 'Gender',
-      dataIndex: 'gender',
-      valueEnum: {
-        0: { text: 'Male', status: 'MALE' },
-        1: { text: 'Female', status: 'FEMALE' },
+    ];
+  }, [intl]);
+
+  const descriptionColumns = useMemo<
+    ProDescriptionsItemProps<API.UserInfo>[]
+  >(() => {
+    return [
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.name' }),
+        dataIndex: 'name',
+        tip: intl.formatMessage({ id: 'pages.table.list.columns.nameTip' }),
       },
-    },
-  ];
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.nickname' }),
+        dataIndex: 'nickName',
+        valueType: 'text',
+      },
+      {
+        title: intl.formatMessage({ id: 'pages.table.list.columns.gender' }),
+        dataIndex: 'gender',
+        valueEnum: {
+          0: {
+            text: intl.formatMessage({ id: 'common.male' }),
+            status: 'MALE',
+          },
+          1: {
+            text: intl.formatMessage({ id: 'common.female' }),
+            status: 'FEMALE',
+          },
+        },
+      },
+    ];
+  }, [intl]);
 
   return (
-    <ProContainerWrapper title="CRUD Example">
+    <ProContainerWrapper
+      title={intl.formatMessage({ id: 'pages.table.list.pageTitle' })}
+    >
       <ProTableWrapper<API.UserInfo>
-        headerTitle="Query Table"
+        headerTitle={intl.formatMessage({ id: 'pages.table.list.headerTitle' })}
         actionRef={actionRef}
         rowKey="id"
         search={{
@@ -175,7 +204,7 @@ const TableList: React.FC<unknown> = () => {
             type="primary"
             onClick={() => handleModalVisible(true)}
           >
-            New
+            {intl.formatMessage({ id: 'pages.table.list.new' })}
           </Button>,
         ]}
         request={async (params, sorter, filter) => {
@@ -200,9 +229,9 @@ const TableList: React.FC<unknown> = () => {
         <FooterToolbar
           extra={
             <div>
-              Selected{' '}
+              {intl.formatMessage({ id: 'pages.table.list.selected' })}{' '}
               <a style={{ fontWeight: 600 }}>{selectedRowsState.length}</a>{' '}
-              items&nbsp;&nbsp;
+              {intl.formatMessage({ id: 'pages.table.list.items' })}&nbsp;&nbsp;
             </div>
           }
         >
@@ -213,9 +242,11 @@ const TableList: React.FC<unknown> = () => {
               actionRef.current?.reloadAndRest?.();
             }}
           >
-            Batch Delete
+            {intl.formatMessage({ id: 'pages.table.list.batchDelete' })}
           </Button>
-          <Button type="primary">Batch Approve</Button>
+          <Button type="primary">
+            {intl.formatMessage({ id: 'pages.table.list.batchApprove' })}
+          </Button>
         </FooterToolbar>
       )}
       <CreateForm
