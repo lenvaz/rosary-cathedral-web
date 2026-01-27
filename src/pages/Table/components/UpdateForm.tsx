@@ -36,7 +36,8 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
       stepsFormRender={(dom, submitter) => {
         return (
           <Modal
-            width={640}
+            style={{ top: 64 }}
+            width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
             styles={{ body: { padding: '32px 40px 48px' } }}
             destroyOnHidden
             title={intl.formatMessage({ id: 'pages.table.updateForm.title' })}

@@ -73,7 +73,8 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
 
   return (
     <Modal
-      width={600}
+      style={{ top: 64 }}
+      width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
       destroyOnHidden
       title={mode === 'view' ? 'View User Details' : 'Edit User'}
       open={props.visible}

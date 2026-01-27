@@ -1,6 +1,6 @@
 import { BurialCertificate } from '@/types/certificate';
 import { useIntl } from '@umijs/max';
-import { Form, Input, InputNumber } from 'antd';
+import { Col, Form, Input, InputNumber, Row } from 'antd';
 import React, { useEffect } from 'react';
 import DatePickerFormItem from './DatePickerFormItem';
 
@@ -113,186 +113,226 @@ const BurialCertificateForm: React.FC<BurialCertificateFormProps> = ({
       initialValues={initialValues}
       size="large"
     >
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.burialYear' })}
-        name="burialYear"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <InputNumber
-          style={{ width: '100%' }}
-          placeholder="Enter burial year"
-          disabled={isViewMode}
-          min={1900}
-          max={2100}
-        />
-      </Form.Item>
+      <Row gutter={16}>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.burialYear' })}
+            name="burialYear"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <InputNumber
+              style={{ width: '100%' }}
+              placeholder="Enter burial year"
+              disabled={isViewMode}
+              min={1900}
+              max={2100}
+            />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.burial.registerNumber',
+            })}
+            name="registerNumber"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter register number" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <DatePickerFormItem
+            label={intl.formatMessage({
+              id: 'certificate.burial.dateOfBurial',
+            })}
+            name="dateOfBurial"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+            disabled={isViewMode}
+          />
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <DatePickerFormItem
+            label={intl.formatMessage({ id: 'certificate.burial.dateOfDeath' })}
+            name="dateOfDeath"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+            disabled={isViewMode}
+          />
+        </Col>
+      </Row>
 
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.registerNumber' })}
-        name="registerNumber"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter register number" disabled={isViewMode} />
-      </Form.Item>
+      <Row gutter={16}>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.name' })}
+            name="name"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter name" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.surname' })}
+            name="surname"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter surname" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.age' })}
+            name="age"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <InputNumber
+              style={{ width: '100%' }}
+              placeholder="Enter age"
+              disabled={isViewMode}
+              min={0}
+              max={150}
+            />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.profession' })}
+            name="profession"
+          >
+            <Input placeholder="Enter profession" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+      </Row>
 
-      <DatePickerFormItem
-        label={intl.formatMessage({ id: 'certificate.burial.dateOfBurial' })}
-        name="dateOfBurial"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-        disabled={isViewMode}
-      />
+      <Row gutter={16}>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.burial.relationship',
+            })}
+            name="relationship"
+          >
+            <Input
+              placeholder="Enter relationship to family member"
+              disabled={isViewMode}
+            />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.domicile' })}
+            name="domicile"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter domicile" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.burial.causeOfDeath',
+            })}
+            name="causeOfDeath"
+          >
+            <Input placeholder="Enter cause of death" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.burial.placeOfBurial',
+            })}
+            name="placeOfBurial"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter place of burial" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+      </Row>
 
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.name' })}
-        name="name"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter name" disabled={isViewMode} />
-      </Form.Item>
+      <Row gutter={16}>
+        <Col xs={24} lg={12} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.minister' })}
+            name="minister"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter minister name" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={12} md={8} xl={6}>
+          <DatePickerFormItem
+            label={intl.formatMessage({ id: 'certificate.burial.extractDate' })}
+            name="extractDate"
+            disabled={isViewMode}
+          />
+        </Col>
+      </Row>
 
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.surname' })}
-        name="surname"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter surname" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.age' })}
-        name="age"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <InputNumber
-          style={{ width: '100%' }}
-          placeholder="Enter age"
-          disabled={isViewMode}
-          min={0}
-          max={150}
-        />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.profession' })}
-        name="profession"
-      >
-        <Input placeholder="Enter profession" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.relationship' })}
-        name="relationship"
-      >
-        <Input
-          placeholder="Enter relationship to family member"
-          disabled={isViewMode}
-        />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.domicile' })}
-        name="domicile"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter domicile" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.causeOfDeath' })}
-        name="causeOfDeath"
-      >
-        <Input placeholder="Enter cause of death" disabled={isViewMode} />
-      </Form.Item>
-
-      <DatePickerFormItem
-        label={intl.formatMessage({ id: 'certificate.burial.dateOfDeath' })}
-        name="dateOfDeath"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-        disabled={isViewMode}
-      />
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.placeOfBurial' })}
-        name="placeOfBurial"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter place of burial" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.minister' })}
-        name="minister"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter minister name" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({ id: 'certificate.burial.remarks' })}
-        name="remarks"
-      >
-        <Input.TextArea
-          rows={3}
-          placeholder="Enter remarks"
-          disabled={isViewMode}
-        />
-      </Form.Item>
-
-      <DatePickerFormItem
-        label={intl.formatMessage({ id: 'certificate.burial.extractDate' })}
-        name="extractDate"
-        disabled={isViewMode}
-      />
+      <Row gutter={16}>
+        <Col xs={24} lg={8} md={8} xl={12}>
+          <Form.Item
+            label={intl.formatMessage({ id: 'certificate.burial.remarks' })}
+            name="remarks"
+          >
+            <Input.TextArea
+              rows={3}
+              placeholder="Enter remarks"
+              disabled={isViewMode}
+            />
+          </Form.Item>
+        </Col>
+      </Row>
     </Form>
   );
 };

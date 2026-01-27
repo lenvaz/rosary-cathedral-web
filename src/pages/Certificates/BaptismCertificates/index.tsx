@@ -279,6 +279,7 @@ const BaptismCertificates: React.FC = () => {
 
       {/* Create Modal */}
       <Modal
+        style={{ top: 64 }}
         title={intl.formatMessage({
           id: 'pages.certificates.baptism.createTitle',
         })}
@@ -314,7 +315,7 @@ const BaptismCertificates: React.FC = () => {
             {intl.formatMessage({ id: 'common.create' })}
           </Button>,
         ]}
-        width={800}
+        width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
         destroyOnHidden
       >
         <BaptismCertificateForm

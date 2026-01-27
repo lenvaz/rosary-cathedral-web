@@ -292,6 +292,7 @@ const MarriageCertificates: React.FC = () => {
 
       {/* Create Modal */}
       <Modal
+        style={{ top: 64 }}
         title={intl.formatMessage({
           id: 'pages.certificates.marriage.createTitle',
         })}
@@ -327,7 +328,7 @@ const MarriageCertificates: React.FC = () => {
             {intl.formatMessage({ id: 'common.create' })}
           </Button>,
         ]}
-        width={800}
+        width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
         destroyOnHidden
       >
         <MarriageCertificateForm
@@ -351,7 +352,6 @@ const MarriageCertificates: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.marriage.editTitle',
         })}
-        width={800}
       />
 
       {/* View Modal */}
@@ -368,7 +368,6 @@ const MarriageCertificates: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.marriage.viewTitle',
         })}
-        width={800}
       />
     </ProContainerWrapper>
   );

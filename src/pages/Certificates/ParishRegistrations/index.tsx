@@ -272,6 +272,7 @@ const ParishRegistrations: React.FC = () => {
 
       {/* Create Modal */}
       <Modal
+        style={{ top: 64 }}
         title={intl.formatMessage({
           id: 'pages.certificates.parishRegistration.createTitle',
         })}
@@ -307,7 +308,7 @@ const ParishRegistrations: React.FC = () => {
             {intl.formatMessage({ id: 'common.create' })}
           </Button>,
         ]}
-        width={900}
+        width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
         destroyOnHidden
       >
         <ParishRegistrationForm
@@ -331,7 +332,6 @@ const ParishRegistrations: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.parishRegistration.editTitle',
         })}
-        width={900}
       />
 
       {/* View Modal */}
@@ -348,7 +348,6 @@ const ParishRegistrations: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.parishRegistration.viewTitle',
         })}
-        width={900}
       />
     </ProContainerWrapper>
   );

@@ -67,12 +67,13 @@ const UpdateForm: React.FC<UpdateFormProps> = (props) => {
 
   return (
     <Modal
-      width={props.width || 800}
+      width={props.width || { xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
       destroyOnHidden
       title={props.title || (mode === 'view' ? 'View Details' : 'Edit')}
       open={props.visible}
       footer={getFooter()}
       onCancel={() => props.onCancel()}
+      style={{ top: 64 }}
     >
       <FormComponent
         onSubmit={handleFinish}

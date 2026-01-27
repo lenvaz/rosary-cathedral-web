@@ -275,6 +275,7 @@ const BurialCertificates: React.FC = () => {
 
       {/* Create Modal */}
       <Modal
+        style={{ top: 64 }}
         title={intl.formatMessage({
           id: 'pages.certificates.burial.createTitle',
         })}
@@ -311,7 +312,7 @@ const BurialCertificates: React.FC = () => {
             {intl.formatMessage({ id: 'common.create' })}
           </Button>,
         ]}
-        width={800}
+        width={{ xs: 300, sm: 400, md: 600, lg: 800, xl: 1200 }}
         destroyOnHidden
       >
         <BurialCertificateForm
@@ -335,7 +336,6 @@ const BurialCertificates: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.burial.editTitle',
         })}
-        width={800}
       />
 
       {/* View Modal */}
@@ -352,7 +352,6 @@ const BurialCertificates: React.FC = () => {
         title={intl.formatMessage({
           id: 'pages.certificates.burial.viewTitle',
         })}
-        width={800}
       />
     </ProContainerWrapper>
   );

@@ -1,6 +1,16 @@
 import { ParishRegistration } from '@/types/certificate';
 import { useIntl } from '@umijs/max';
-import { Button, Checkbox, DatePicker, Form, Input, Radio, Switch } from 'antd';
+import {
+  Button,
+  Checkbox,
+  Col,
+  DatePicker,
+  Form,
+  Input,
+  Radio,
+  Row,
+  Switch,
+} from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import React, { useEffect } from 'react';
 
@@ -237,45 +247,54 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
       initialValues={initialValues}
       size="large"
     >
-      <Form.Item
-        label={intl.formatMessage({
-          id: 'certificate.parishRegistration.formNo',
-        })}
-        name="formNo"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter form number" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({
-          id: 'certificate.parishRegistration.parishionerNumber',
-        })}
-        name="parishionerNumber"
-        rules={[
-          {
-            required: true,
-            message: intl.formatMessage({ id: 'errors.required' }),
-          },
-        ]}
-      >
-        <Input placeholder="Enter parishioner number" disabled={isViewMode} />
-      </Form.Item>
-
-      <Form.Item
-        label={intl.formatMessage({
-          id: 'certificate.parishRegistration.previouslyRegistered',
-        })}
-        name="previouslyRegistered"
-        valuePropName="checked"
-      >
-        <Switch disabled={isViewMode} />
-      </Form.Item>
+      <Row gutter={16}>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.parishRegistration.formNo',
+            })}
+            name="formNo"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input placeholder="Enter form number" disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.parishRegistration.parishionerNumber',
+            })}
+            name="parishionerNumber"
+            rules={[
+              {
+                required: true,
+                message: intl.formatMessage({ id: 'errors.required' }),
+              },
+            ]}
+          >
+            <Input
+              placeholder="Enter parishioner number"
+              disabled={isViewMode}
+            />
+          </Form.Item>
+        </Col>
+        <Col xs={24} lg={8} md={8} xl={6}>
+          <Form.Item
+            label={intl.formatMessage({
+              id: 'certificate.parishRegistration.previouslyRegistered',
+            })}
+            name="previouslyRegistered"
+            valuePropName="checked"
+          >
+            <Switch disabled={isViewMode} />
+          </Form.Item>
+        </Col>
+      </Row>
 
       <div
         style={{
@@ -289,75 +308,82 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
             id: 'certificate.parishRegistration.generalInfo',
           })}
         </h3>
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.area',
-          })}
-          name={['generalInfo', 'area']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input placeholder="Enter area" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.address',
-          })}
-          name={['generalInfo', 'address']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input.TextArea
-            rows={2}
-            placeholder="Enter address"
-            disabled={isViewMode}
-          />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.householdMobileNo',
-          })}
-          name={['generalInfo', 'householdMobileNo']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input
-            placeholder="Enter household mobile number"
-            disabled={isViewMode}
-          />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.primaryLanguage',
-          })}
-          name={['generalInfo', 'primaryLanguageSpoken']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input
-            placeholder="Enter primary language spoken"
-            disabled={isViewMode}
-          />
-        </Form.Item>
+        <Row gutter={16}>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.area',
+              })}
+              name={['generalInfo', 'area']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input placeholder="Enter area" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.householdMobileNo',
+              })}
+              name={['generalInfo', 'householdMobileNo']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input
+                placeholder="Enter household mobile number"
+                disabled={isViewMode}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.primaryLanguage',
+              })}
+              name={['generalInfo', 'primaryLanguageSpoken']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input
+                placeholder="Enter primary language spoken"
+                disabled={isViewMode}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={12}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.address',
+              })}
+              name={['generalInfo', 'address']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input.TextArea
+                rows={2}
+                placeholder="Enter address"
+                disabled={isViewMode}
+              />
+            </Form.Item>
+          </Col>
+        </Row>
       </div>
 
       <div
@@ -372,164 +398,179 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
             id: 'certificate.parishRegistration.headOfFamily',
           })}
         </h3>
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.firstName',
-          })}
-          name={['headOfFamily', 'firstName']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input placeholder="Enter first name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.middleName',
-          })}
-          name={['headOfFamily', 'middleName']}
-        >
-          <Input placeholder="Enter middle name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.lastName',
-          })}
-          name={['headOfFamily', 'lastName']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input placeholder="Enter last name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.mobileNumber',
-          })}
-          name={['headOfFamily', 'mobileNumber']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Input placeholder="Enter mobile number" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.gender',
-          })}
-          name={['headOfFamily', 'gender']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Radio.Group disabled={isViewMode}>
-            <Radio value="M">{intl.formatMessage({ id: 'common.male' })}</Radio>
-            <Radio value="F">
-              {intl.formatMessage({ id: 'common.female' })}
-            </Radio>
-          </Radio.Group>
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.maritalStatus',
-          })}
-          name={['headOfFamily', 'maritalStatus']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-        >
-          <Radio.Group disabled={isViewMode}>
-            <Radio value="Single">
-              {intl.formatMessage({ id: 'common.single' })}
-            </Radio>
-            <Radio value="Married">
-              {intl.formatMessage({ id: 'common.married' })}
-            </Radio>
-          </Radio.Group>
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.birthDate',
-          })}
-          name={['headOfFamily', 'birthDate']}
-          rules={[
-            {
-              required: true,
-              message: intl.formatMessage({ id: 'errors.required' }),
-            },
-          ]}
-          {...dateFieldProps}
-        >
-          <DatePicker
-            style={{ width: '100%' }}
-            format="YYYY-MM-DD"
-            disabled={isViewMode}
-          />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.occupation',
-          })}
-          name={['headOfFamily', 'occupation']}
-        >
-          <Input placeholder="Enter occupation" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.email',
-          })}
-          name={['headOfFamily', 'email']}
-        >
-          <Input placeholder="Enter email" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.sacramentsReceived',
-          })}
-          name={['headOfFamily', 'sacramentsReceived']}
-        >
-          <Checkbox.Group disabled={isViewMode}>
-            <Checkbox value="baptism">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentBaptism',
+        <Row gutter={16}>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.firstName',
               })}
-            </Checkbox>
-            <Checkbox value="firstCommunion">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentFirstCommunion',
+              name={['headOfFamily', 'firstName']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input placeholder="Enter first name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.middleName',
               })}
-            </Checkbox>
-            <Checkbox value="confirmation">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentConfirmation',
+              name={['headOfFamily', 'middleName']}
+            >
+              <Input placeholder="Enter middle name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.lastName',
               })}
-            </Checkbox>
-          </Checkbox.Group>
-        </Form.Item>
+              name={['headOfFamily', 'lastName']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input placeholder="Enter last name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.mobileNumber',
+              })}
+              name={['headOfFamily', 'mobileNumber']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Input placeholder="Enter mobile number" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.gender',
+              })}
+              name={['headOfFamily', 'gender']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Radio.Group disabled={isViewMode}>
+                <Radio value="M">
+                  {intl.formatMessage({ id: 'common.male' })}
+                </Radio>
+                <Radio value="F">
+                  {intl.formatMessage({ id: 'common.female' })}
+                </Radio>
+              </Radio.Group>
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.maritalStatus',
+              })}
+              name={['headOfFamily', 'maritalStatus']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+            >
+              <Radio.Group disabled={isViewMode}>
+                <Radio value="Single">
+                  {intl.formatMessage({ id: 'common.single' })}
+                </Radio>
+                <Radio value="Married">
+                  {intl.formatMessage({ id: 'common.married' })}
+                </Radio>
+              </Radio.Group>
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.birthDate',
+              })}
+              name={['headOfFamily', 'birthDate']}
+              rules={[
+                {
+                  required: true,
+                  message: intl.formatMessage({ id: 'errors.required' }),
+                },
+              ]}
+              {...dateFieldProps}
+            >
+              <DatePicker
+                style={{ width: '100%' }}
+                format="YYYY-MM-DD"
+                disabled={isViewMode}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.occupation',
+              })}
+              name={['headOfFamily', 'occupation']}
+            >
+              <Input placeholder="Enter occupation" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.email',
+              })}
+              name={['headOfFamily', 'email']}
+            >
+              <Input placeholder="Enter email" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={12}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.sacramentsReceived',
+              })}
+              name={['headOfFamily', 'sacramentsReceived']}
+            >
+              <Checkbox.Group disabled={isViewMode}>
+                <Checkbox value="baptism">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentBaptism',
+                  })}
+                </Checkbox>
+                <Checkbox value="firstCommunion">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                  })}
+                </Checkbox>
+                <Checkbox value="confirmation">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentConfirmation',
+                  })}
+                </Checkbox>
+              </Checkbox.Group>
+            </Form.Item>
+          </Col>
+        </Row>
       </div>
 
       <div
@@ -544,128 +585,143 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
             id: 'certificate.parishRegistration.spouseOptional',
           })}
         </h3>
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.firstName',
-          })}
-          name={['spouse', 'firstName']}
-        >
-          <Input placeholder="Enter first name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.middleName',
-          })}
-          name={['spouse', 'middleName']}
-        >
-          <Input placeholder="Enter middle name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.lastName',
-          })}
-          name={['spouse', 'lastName']}
-        >
-          <Input placeholder="Enter last name" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.mobileNumber',
-          })}
-          name={['spouse', 'mobileNumber']}
-        >
-          <Input placeholder="Enter mobile number" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.gender',
-          })}
-          name={['spouse', 'gender']}
-        >
-          <Radio.Group disabled={isViewMode}>
-            <Radio value="M">{intl.formatMessage({ id: 'common.male' })}</Radio>
-            <Radio value="F">
-              {intl.formatMessage({ id: 'common.female' })}
-            </Radio>
-          </Radio.Group>
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.maritalStatus',
-          })}
-          name={['spouse', 'maritalStatus']}
-        >
-          <Radio.Group disabled={isViewMode}>
-            <Radio value="Single">
-              {intl.formatMessage({ id: 'common.single' })}
-            </Radio>
-            <Radio value="Married">
-              {intl.formatMessage({ id: 'common.married' })}
-            </Radio>
-          </Radio.Group>
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.birthDate',
-          })}
-          name={['spouse', 'birthDate']}
-          {...dateFieldProps}
-        >
-          <DatePicker
-            style={{ width: '100%' }}
-            format="YYYY-MM-DD"
-            disabled={isViewMode}
-          />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.occupation',
-          })}
-          name={['spouse', 'occupation']}
-        >
-          <Input placeholder="Enter occupation" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.email',
-          })}
-          name={['spouse', 'email']}
-        >
-          <Input placeholder="Enter email" disabled={isViewMode} />
-        </Form.Item>
-
-        <Form.Item
-          label={intl.formatMessage({
-            id: 'certificate.parishRegistration.sacramentsReceived',
-          })}
-          name={['spouse', 'sacramentsReceived']}
-        >
-          <Checkbox.Group disabled={isViewMode}>
-            <Checkbox value="baptism">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentBaptism',
+        <Row gutter={16}>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.firstName',
               })}
-            </Checkbox>
-            <Checkbox value="firstCommunion">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentFirstCommunion',
+              name={['spouse', 'firstName']}
+            >
+              <Input placeholder="Enter first name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.middleName',
               })}
-            </Checkbox>
-            <Checkbox value="confirmation">
-              {intl.formatMessage({
-                id: 'certificate.parishRegistration.sacramentConfirmation',
+              name={['spouse', 'middleName']}
+            >
+              <Input placeholder="Enter middle name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.lastName',
               })}
-            </Checkbox>
-          </Checkbox.Group>
-        </Form.Item>
+              name={['spouse', 'lastName']}
+            >
+              <Input placeholder="Enter last name" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.mobileNumber',
+              })}
+              name={['spouse', 'mobileNumber']}
+            >
+              <Input placeholder="Enter mobile number" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.gender',
+              })}
+              name={['spouse', 'gender']}
+            >
+              <Radio.Group disabled={isViewMode}>
+                <Radio value="M">
+                  {intl.formatMessage({ id: 'common.male' })}
+                </Radio>
+                <Radio value="F">
+                  {intl.formatMessage({ id: 'common.female' })}
+                </Radio>
+              </Radio.Group>
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.maritalStatus',
+              })}
+              name={['spouse', 'maritalStatus']}
+            >
+              <Radio.Group disabled={isViewMode}>
+                <Radio value="Single">
+                  {intl.formatMessage({ id: 'common.single' })}
+                </Radio>
+                <Radio value="Married">
+                  {intl.formatMessage({ id: 'common.married' })}
+                </Radio>
+              </Radio.Group>
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.birthDate',
+              })}
+              name={['spouse', 'birthDate']}
+              {...dateFieldProps}
+            >
+              <DatePicker
+                style={{ width: '100%' }}
+                format="YYYY-MM-DD"
+                disabled={isViewMode}
+              />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.occupation',
+              })}
+              name={['spouse', 'occupation']}
+            >
+              <Input placeholder="Enter occupation" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={6}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.email',
+              })}
+              name={['spouse', 'email']}
+            >
+              <Input placeholder="Enter email" disabled={isViewMode} />
+            </Form.Item>
+          </Col>
+          <Col xs={24} lg={8} md={8} xl={12}>
+            <Form.Item
+              label={intl.formatMessage({
+                id: 'certificate.parishRegistration.sacramentsReceived',
+              })}
+              name={['spouse', 'sacramentsReceived']}
+            >
+              <Checkbox.Group disabled={isViewMode}>
+                <Checkbox value="baptism">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentBaptism',
+                  })}
+                </Checkbox>
+                <Checkbox value="firstCommunion">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                  })}
+                </Checkbox>
+                <Checkbox value="confirmation">
+                  {intl.formatMessage({
+                    id: 'certificate.parishRegistration.sacramentConfirmation',
+                  })}
+                </Checkbox>
+              </Checkbox.Group>
+            </Form.Item>
+          </Col>
+        </Row>
       </div>
 
       <div
@@ -696,89 +752,105 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
                     borderRadius: 4,
                   }}
                 >
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({ id: 'common.name' })}
-                    name={[name, 'name']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Input
-                      placeholder="Enter child name"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.sex',
-                    })}
-                    name={[name, 'sex']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Radio.Group disabled={isViewMode}>
-                      <Radio value="M">
-                        {intl.formatMessage({ id: 'common.male' })}
-                      </Radio>
-                      <Radio value="F">
-                        {intl.formatMessage({ id: 'common.female' })}
-                      </Radio>
-                    </Radio.Group>
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.birthDate',
-                    })}
-                    name={[name, 'birthDate']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                    {...dateFieldProps}
-                  >
-                    <DatePicker
-                      style={{ width: '100%' }}
-                      format="YYYY-MM-DD"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.sacraments',
-                    })}
-                    name={[name, 'sacraments']}
-                  >
-                    <Checkbox.Group disabled={isViewMode}>
-                      <Checkbox value="baptism">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentBaptism',
+                  <Row gutter={16}>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({ id: 'common.name' })}
+                        name={[name, 'name']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Input
+                          placeholder="Enter child name"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.sex',
                         })}
-                      </Checkbox>
-                      <Checkbox value="firstCommunion">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                        name={[name, 'sex']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Radio.Group disabled={isViewMode}>
+                          <Radio value="M">
+                            {intl.formatMessage({ id: 'common.male' })}
+                          </Radio>
+                          <Radio value="F">
+                            {intl.formatMessage({ id: 'common.female' })}
+                          </Radio>
+                        </Radio.Group>
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.birthDate',
                         })}
-                      </Checkbox>
-                      <Checkbox value="confirmation">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentConfirmation',
+                        name={[name, 'birthDate']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                        {...dateFieldProps}
+                      >
+                        <DatePicker
+                          style={{ width: '100%' }}
+                          format="YYYY-MM-DD"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.sacraments',
                         })}
-                      </Checkbox>
-                    </Checkbox.Group>
-                  </Form.Item>
+                        name={[name, 'sacraments']}
+                      >
+                        <Checkbox.Group disabled={isViewMode}>
+                          <Checkbox value="baptism">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentBaptism',
+                            })}
+                          </Checkbox>
+                          <Checkbox value="firstCommunion">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                            })}
+                          </Checkbox>
+                          <Checkbox value="confirmation">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentConfirmation',
+                            })}
+                          </Checkbox>
+                        </Checkbox.Group>
+                      </Form.Item>
+                    </Col>
+                  </Row>
                   {!isViewMode && (
                     <Button
                       type="dashed"
@@ -841,107 +913,127 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
                     borderRadius: 4,
                   }}
                 >
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({ id: 'common.name' })}
-                    name={[name, 'name']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Input
-                      placeholder="Enter member name"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.relationWithHOF',
-                    })}
-                    name={[name, 'relationWithHOF']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Input
-                      placeholder="Enter relation with HOF"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.sex',
-                    })}
-                    name={[name, 'sex']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Radio.Group disabled={isViewMode}>
-                      <Radio value="M">
-                        {intl.formatMessage({ id: 'common.male' })}
-                      </Radio>
-                      <Radio value="F">
-                        {intl.formatMessage({ id: 'common.female' })}
-                      </Radio>
-                    </Radio.Group>
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.birthDate',
-                    })}
-                    name={[name, 'birthDate']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                    {...dateFieldProps}
-                  >
-                    <DatePicker
-                      style={{ width: '100%' }}
-                      format="YYYY-MM-DD"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.sacraments',
-                    })}
-                    name={[name, 'sacraments']}
-                  >
-                    <Checkbox.Group disabled={isViewMode}>
-                      <Checkbox value="baptism">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentBaptism',
+                  <Row gutter={16}>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({ id: 'common.name' })}
+                        name={[name, 'name']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Input
+                          placeholder="Enter member name"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.relationWithHOF',
                         })}
-                      </Checkbox>
-                      <Checkbox value="firstCommunion">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                        name={[name, 'relationWithHOF']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Input
+                          placeholder="Enter relation with HOF"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.sex',
                         })}
-                      </Checkbox>
-                      <Checkbox value="confirmation">
-                        {intl.formatMessage({
-                          id: 'certificate.parishRegistration.sacramentConfirmation',
+                        name={[name, 'sex']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Radio.Group disabled={isViewMode}>
+                          <Radio value="M">
+                            {intl.formatMessage({ id: 'common.male' })}
+                          </Radio>
+                          <Radio value="F">
+                            {intl.formatMessage({ id: 'common.female' })}
+                          </Radio>
+                        </Radio.Group>
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.birthDate',
                         })}
-                      </Checkbox>
-                    </Checkbox.Group>
-                  </Form.Item>
+                        name={[name, 'birthDate']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                        {...dateFieldProps}
+                      >
+                        <DatePicker
+                          style={{ width: '100%' }}
+                          format="YYYY-MM-DD"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.sacraments',
+                        })}
+                        name={[name, 'sacraments']}
+                      >
+                        <Checkbox.Group disabled={isViewMode}>
+                          <Checkbox value="baptism">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentBaptism',
+                            })}
+                          </Checkbox>
+                          <Checkbox value="firstCommunion">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentFirstCommunion',
+                            })}
+                          </Checkbox>
+                          <Checkbox value="confirmation">
+                            {intl.formatMessage({
+                              id: 'certificate.parishRegistration.sacramentConfirmation',
+                            })}
+                          </Checkbox>
+                        </Checkbox.Group>
+                      </Form.Item>
+                    </Col>
+                  </Row>
                   {!isViewMode && (
                     <Button
                       type="dashed"
@@ -1005,67 +1097,84 @@ const ParishRegistrationForm: React.FC<ParishRegistrationFormProps> = ({
                     borderRadius: 4,
                   }}
                 >
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({ id: 'common.name' })}
-                    name={[name, 'name']}
-                    rules={[
-                      {
-                        required: true,
-                        message: intl.formatMessage({ id: 'errors.required' }),
-                      },
-                    ]}
-                  >
-                    <Input
-                      placeholder="Enter child name"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.contactNumber',
-                    })}
-                    name={[name, 'contactNumber']}
-                  >
-                    <Input
-                      placeholder="Enter contact number"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.cityCountry',
-                    })}
-                    name={[name, 'cityCountry']}
-                  >
-                    <Input
-                      placeholder="Enter city/country"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.collegeUniversity',
-                    })}
-                    name={[name, 'collegeUniversity']}
-                  >
-                    <Input
-                      placeholder="Enter college/university"
-                      disabled={isViewMode}
-                    />
-                  </Form.Item>
-                  <Form.Item
-                    {...restField}
-                    label={intl.formatMessage({
-                      id: 'certificate.parishRegistration.course',
-                    })}
-                    name={[name, 'course']}
-                  >
-                    <Input placeholder="Enter course" disabled={isViewMode} />
-                  </Form.Item>
+                  <Row gutter={16}>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({ id: 'common.name' })}
+                        name={[name, 'name']}
+                        rules={[
+                          {
+                            required: true,
+                            message: intl.formatMessage({
+                              id: 'errors.required',
+                            }),
+                          },
+                        ]}
+                      >
+                        <Input
+                          placeholder="Enter child name"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.contactNumber',
+                        })}
+                        name={[name, 'contactNumber']}
+                      >
+                        <Input
+                          placeholder="Enter contact number"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.cityCountry',
+                        })}
+                        name={[name, 'cityCountry']}
+                      >
+                        <Input
+                          placeholder="Enter city/country"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.collegeUniversity',
+                        })}
+                        name={[name, 'collegeUniversity']}
+                      >
+                        <Input
+                          placeholder="Enter college/university"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col xs={24} lg={8} md={8} xl={6}>
+                      <Form.Item
+                        {...restField}
+                        label={intl.formatMessage({
+                          id: 'certificate.parishRegistration.course',
+                        })}
+                        name={[name, 'course']}
+                      >
+                        <Input
+                          placeholder="Enter course"
+                          disabled={isViewMode}
+                        />
+                      </Form.Item>
+                    </Col>
+                  </Row>
                   {!isViewMode && (
                     <Button
                       type="dashed"
