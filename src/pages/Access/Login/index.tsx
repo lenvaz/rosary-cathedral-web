@@ -1,6 +1,7 @@
 import slide1 from '@/assets/cathedral-images/rosary-parish-1.webp';
 import slide2 from '@/assets/cathedral-images/rosary-parish-2.webp';
 import slide3 from '@/assets/cathedral-images/rosary-parish-3.webp';
+import logoImage from '@/assets/logo.png';
 import { LoginFormData } from '@/types/user';
 import { useIntl, useModel, useNavigate } from '@umijs/max';
 import {
@@ -9,6 +10,7 @@ import {
   Carousel,
   Form,
   Grid,
+  Image,
   Input,
   Spin,
   Typography,
@@ -122,7 +124,12 @@ const Login: React.FC = () => {
               }}
             >
               <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <Title level={2} style={{ color: '#3fc68a' }}>
+                <Image
+                  src={logoImage}
+                  style={{ width: 100, height: 100 }}
+                  preview={false}
+                />
+                <Title level={2} style={{ color: '#1677ff' }}>
                   Rosary Cathedral
                 </Title>
                 <Title
@@ -182,8 +189,8 @@ const Login: React.FC = () => {
                     loading={loginLoading}
                     style={{
                       width: '100%',
-                      backgroundColor: '#3fc68a',
-                      borderColor: '#3fc68a',
+                      backgroundColor: '#1677ff',
+                      borderColor: '#1677ff',
                     }}
                   >
                     {intl.formatMessage({ id: 'pages.login.signin' })}
@@ -195,7 +202,7 @@ const Login: React.FC = () => {
                   <Button
                     type="link"
                     onClick={() => navigate('/access/signup')}
-                    style={{ padding: 0, color: '#3fc68a' }}
+                    style={{ padding: 0, color: '#1677ff' }}
                   >
                     Sign Up
                   </Button>

@@ -143,7 +143,7 @@ const Signup: React.FC = () => {
           >
             <div style={{ margin: 'auto 0' }}>
               <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                <Title level={2} style={{ color: '#3fc68a' }}>
+                <Title level={2} style={{ color: '#1677ff' }}>
                   Rosary Cathedral
                 </Title>
                 <Title
@@ -276,8 +276,8 @@ const Signup: React.FC = () => {
                     htmlType="submit"
                     style={{
                       width: '100%',
-                      backgroundColor: '#3fc68a',
-                      borderColor: '#3fc68a',
+                      backgroundColor: '#1677ff',
+                      borderColor: '#1677ff',
                     }}
                   >
                     {intl.formatMessage({ id: 'pages.signup.signup' })}
@@ -293,7 +293,7 @@ const Signup: React.FC = () => {
                   <Button
                     type="link"
                     onClick={() => navigate('/access/login')}
-                    style={{ padding: 0, color: '#3fc68a' }}
+                    style={{ padding: 0, color: '#1677ff' }}
                   >
                     {intl.formatMessage({ id: 'pages.login.signin' })}
                   </Button>

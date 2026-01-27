@@ -261,8 +261,8 @@ const MarriageCertificates: React.FC = () => {
                 icon={<PlusOutlined />}
                 onClick={() => setCreateModalVisible(true)}
                 style={{
-                  backgroundColor: '#3fc68a',
-                  borderColor: '#3fc68a',
+                  backgroundColor: '#1677ff',
+                  borderColor: '#1677ff',
                 }}
               >
                 {intl.formatMessage({

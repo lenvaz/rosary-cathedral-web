@@ -59,7 +59,7 @@ const useAuthWrapper = () => {
             <Button
               type="primary"
               onClick={() => history.push('/')}
-              style={{ backgroundColor: '#3fc68a', borderColor: '#3fc68a' }}
+              style={{ backgroundColor: '#1677ff', borderColor: '#1677ff' }}
             >
               Back Home
             </Button>

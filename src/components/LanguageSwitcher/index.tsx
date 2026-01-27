@@ -44,7 +44,7 @@ const LanguageSwitcher: React.FC = () => {
         <span>{lang.flag}</span>
         <span>{lang.label}</span>
         {currentLocale === lang.key && (
-          <span style={{ marginLeft: 'auto', color: '#3fc68a' }}>✓</span>
+          <span style={{ marginLeft: 'auto', color: '#1677ff' }}>✓</span>
         )}
       </div>
     ),

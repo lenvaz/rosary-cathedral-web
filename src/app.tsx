@@ -87,7 +87,7 @@ export const layout = () => {
     title: 'Rosary Cathedral',
     layout: 'mix',
     headerRender(_: any, defaultDom: any) {
-      return <div style={{ backgroundColor: '#66D49E' }}>{defaultDom}</div>;
+      return <div style={{ backgroundColor: '#1677ff' }}>{defaultDom}</div>;
     },
     headerTitleRender(_: any, title: any) {
       return (
@@ -125,7 +125,7 @@ export const layout = () => {
           <Button
             type="primary"
             onClick={() => history.push('/')}
-            style={{ backgroundColor: '#3fc68a', borderColor: '#3fc68a' }}
+            style={{ backgroundColor: '#1677ff', borderColor: '#1677ff' }}
           >
             Back Home
           </Button>

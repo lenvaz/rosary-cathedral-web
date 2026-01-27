@@ -14,8 +14,8 @@ export default defineConfig({
     },
     theme: {
       token: {
-        colorPrimary: '#3fc68a',
-        colorInfo: '#3fc68a',
+        colorPrimary: '#1677ff',
+        colorInfo: '#1677ff',
       },
     },
   },

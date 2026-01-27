@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
     paddingRight: 60,
   },
   logoContainer: {
-    width: 80,
+    width: 50,
+    height: 50,
     position: 'absolute',
     right: 0,
     top: 0,
@@ -213,7 +214,7 @@ const MarriageCertificatePDF: React.FC<MarriageCertificatePDFProps> = ({
             </Text>
           </View>
           <View style={styles.logoContainer}>
-            <Image src={logoImage} style={{ width: 75, height: 45 }} />
+            <Image src={logoImage} style={{ width: 50, height: 50 }} />
           </View>
         </View>
 
